@@ -1,4 +1,6 @@
-#include "../include/lexer.h"
+#include "lexer.h"
+#include "error.h"
+
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,9 +16,8 @@ long double get_number(char **in) {
   while (is_number(**in) || **in == '.') {
     if (**in == '.') {
       if (decimal_seen) {
-        // error - fix
-        printf("malformed number: too many decimal points\n");
-        exit(EXIT_FAILURE);
+        show_error(INPUT, "malformed number: too many decimal points\n");
+        return -1;
       }
       decimal_seen = true;
     }
@@ -24,7 +25,7 @@ long double get_number(char **in) {
     (*in)++;
   }
 
-  char **end_ptr;
+  char **end_ptr = NULL;
   n = strtold(in_start, end_ptr);
   return n;
 }
@@ -67,7 +68,7 @@ void tokenize(char *in, Token *tokens) {
       *tokens++ = (Token){NUM, get_number(&in)};
       continue;
     default:
-      // handle error... unexpected character
+      show_error(INPUT, "Invalid input");
       break;
     }
 

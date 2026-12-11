@@ -1,5 +1,6 @@
 #include "../include/error.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 void show_error(ERROR_TYPE type, char* message) {
   switch (type) {

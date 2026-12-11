@@ -1,4 +1,4 @@
-typedef enum TOKEN_TYPE { NUM, ADD, SUB, MUL, DIV, LBR, RBR, END } TOKEN_TYPE;
+typedef enum TOKEN_TYPE { END, NUM, ADD, SUB, MUL, DIV, LBR, RBR } TOKEN_TYPE;
 
 typedef struct Token Token;
 
