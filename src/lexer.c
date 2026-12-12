@@ -110,5 +110,5 @@ void print_tokens(Token *tokens) {
 
     tokens++;
   }
-  printf("]\n");
+  printf(" (END) ]\n");
 }

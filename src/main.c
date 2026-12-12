@@ -1,5 +1,6 @@
 #include "defs.h"
 #include "lexer.h"
+#include "parser.h"
 
 #include <stdbool.h>
 #include <stdio.h>
@@ -8,7 +9,8 @@
 
 int main(void) {
   char in[MAX_INPUT_LENGTH];
-  Token *tokens = calloc(MAX_TOKEN_LENGTH, sizeof(Token));
+  Token *infix_tokens = calloc(MAX_TOKEN_LENGTH, sizeof(Token));
+  Token *postfix_tokens = calloc(MAX_TOKEN_LENGTH, sizeof(Token));
   
   printf("BenStack math interpreter\nSupported operations: + - * / ( )\nPress 'q' to quit\n\n");
     
@@ -23,11 +25,22 @@ int main(void) {
         printf("Quitting...\n\n");
         exit(EXIT_SUCCESS);
       }
+
+      // lexer input --> infix_tokens
+      tokenize(in, infix_tokens);
+      printf("infix:\n");
+      print_tokens(infix_tokens);
       
-      tokenize(in, tokens);
-      print_tokens(tokens);
+      // parser infix_token --> postfix_tokens (shunting-yard algorithm)
+      parse_tokens(infix_tokens, postfix_tokens);
+      printf("postfix:\n");
+      print_tokens(postfix_tokens);
     }
+    printf("\n\n");
   }
+
+  free(infix_tokens);
+  free(postfix_tokens);
 
   return EXIT_SUCCESS;
 }
