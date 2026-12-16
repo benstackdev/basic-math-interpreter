@@ -2,10 +2,10 @@
 Basic math interpreter in C to evaluate simple arithmetic expressions with a few operators listed below:
 
 Operator precedence order (highest to lowest):
-- Unary -
+- Unary \-
 - ( )
-- * /
-- + -
+- \* /
+- \+ \-
  
 A few simple examples:
 ```
