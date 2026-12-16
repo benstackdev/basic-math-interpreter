@@ -39,6 +39,11 @@ ERROR_TYPE evaluate_tokens(Token *tokens, long double *res) {
     if (tokens->type == NUM) {
       tok_stack_push(&stack, (Token){NUM, tokens++->value});
       continue;
+    } else if (tokens->type == UMI) {
+      long double n = tok_stack_pop(&stack).value;
+      tok_stack_push(&stack, (Token){NUM, -n});
+      tokens++;
+      continue;
     }
 
     long double n2 = tok_stack_pop(&stack).value;

@@ -32,9 +32,11 @@ int main(void) {
       if (tokenize(in, infix_tokens) != NO_ERROR) {
         continue;
       }
+      print_tokens(infix_tokens);
       
       // parser infix_token --> postfix_tokens (shunting-yard algorithm)
       parse_tokens(infix_tokens, postfix_tokens);
+      print_tokens(postfix_tokens);
 
       // evaluate postfix_tokens
       long double res;

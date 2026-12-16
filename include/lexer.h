@@ -1,6 +1,8 @@
 #pragma once
 
-typedef enum TOKEN_TYPE { END, NUM, ADD, SUB, MUL, DIV, LBR, RBR } TOKEN_TYPE;
+#include "error.h"
+
+typedef enum TOKEN_TYPE { END, NUM, ADD, SUB, MUL, DIV, UMI, LBR, RBR } TOKEN_TYPE;
 
 typedef struct Token Token;
 
@@ -9,5 +11,5 @@ struct Token {
   long double value;  
 };
 
-void tokenize(char* in, Token* tokens);
+ERROR_TYPE tokenize(char* in, Token* tokens);
 void print_tokens(Token* tokens);
