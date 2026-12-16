@@ -3,17 +3,11 @@
 #include <stdlib.h>
 
 void show_error(ERROR_TYPE type, char* message) {
-  switch (type) {
-    case INPUT:
-      fprintf(stderr, "INPUT ERROR: ");
-      break;
-    case PARSE:
-      fprintf(stderr, "PARSE ERROR: ");
-      break;
-    case EVAL:
-      fprintf(stderr, "EVAL ERROR: ");
-      break;
+  if (type < NO_ERROR || type >= MAX_ERROR) {
+    fprintf(stderr, "Unknown error type\n");
+    exit(EXIT_FAILURE);
   }
-
-  fprintf(stderr, "%s\n", message);
+    
+  const char *err_prefix[] = { "", "INPUT ERROR: ", "PARSE ERROR: ", "EVAL ERROR: " };
+  fprintf(stderr, "%s%s\n", err_prefix[type], message);   
 }

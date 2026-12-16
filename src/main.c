@@ -1,6 +1,8 @@
 #include "defs.h"
+#include "error.h"
 #include "lexer.h"
 #include "parser.h"
+#include "evaluate.h"
 
 #include <stdbool.h>
 #include <stdio.h>
@@ -27,16 +29,23 @@ int main(void) {
       }
 
       // lexer input --> infix_tokens
-      tokenize(in, infix_tokens);
-      printf("infix:\n");
-      print_tokens(infix_tokens);
+      if (tokenize(in, infix_tokens) != NO_ERROR) {
+        continue;
+      }
       
       // parser infix_token --> postfix_tokens (shunting-yard algorithm)
       parse_tokens(infix_tokens, postfix_tokens);
-      printf("postfix:\n");
-      print_tokens(postfix_tokens);
+
+      // evaluate postfix_tokens
+      long double res;
+
+      if (evaluate_tokens(postfix_tokens, &res) != NO_ERROR) {
+        continue;
+      }
+
+      printf("result: %.3Lf\n", res);
     }
-    printf("\n\n");
+    printf("\n");
   }
 
   free(infix_tokens);

@@ -2,8 +2,6 @@
 
 #include "lexer.h"
 #include "stack.h"
-#include "error.h"
-#include "defs.h"
 
 void parse_tokens(Token *infix, Token *postfix) {
   Token *current = infix;

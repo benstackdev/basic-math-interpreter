@@ -11,7 +11,6 @@ bool tok_stack_is_full(TokStack *stack) {
 
 void tok_stack_push(TokStack *stack, Token t) {
   if (tok_stack_is_full(stack)) {
-    show_error(PARSE, "Stack full, cannot push");
     return;
   }
 
@@ -20,7 +19,6 @@ void tok_stack_push(TokStack *stack, Token t) {
 
 Token tok_stack_pop(TokStack *stack) {
   if (tok_stack_is_empty(stack)) {
-    show_error(PARSE, "Stack empty, cannot pop");
     return (Token) {END, 0};
   }
 
@@ -29,7 +27,6 @@ Token tok_stack_pop(TokStack *stack) {
 
 Token tok_stack_peek(TokStack *stack) {
   if (tok_stack_is_empty(stack)) {
-    show_error(PARSE, "Stack empty, cannot pop");
     return (Token) {END, 0};
   }
 
